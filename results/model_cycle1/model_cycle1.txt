@@ -50,9 +50,3 @@ A later manual review found a small number of label and image-quality issues in 
 
 
 Softmax scores are model outputs and have not been calibrated as confidence probabilities.
-
-##
-
-
-
-ولا ملهوش علاقة؟
