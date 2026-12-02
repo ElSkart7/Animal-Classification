@@ -1,121 +1,144 @@
-# Model Team — Model Retraining & Evaluation
+# Cycle 2 — Model Retraining & Evaluation
 
+## Sagda — Existing Model Analysis & Architecture Preparation
 
-Sagda — Existing Model Analysis & Architecture Preparation
-
-**Main Responsibility:** Analyze the old CNN model and prepare it for retraining using the balanced dataset.
+**Main Responsibility:** Analyze the previously trained CNN model (74% accuracy) and prepare it for retraining using the new balanced dataset while preserving the existing learned weights.
 
 ### Tasks:
-1. Review the old CNN architecture.
-2. Review the existing model weights and configuration.
-3. Identify the input shape and number of output classes.
-4. Verify compatibility with the new prepared dataset.
-5. Check whether the existing architecture can be reused.
-6. Prepare the model for retraining while preserving compatible learned weights.
-7. Ensure that the output layer and class mapping match the 10 animal classes.
+1. Review the old CNN architecture and its layers.
+2. Review the existing model weights and training configuration.
+3. Identify the model's input shape and number of output classes.
+4. Verify compatibility with the new prepared balanced dataset.
+5. Verify that the preprocessing steps used in the original training match the new training pipeline.
+6. Verify that the output layer and class mapping match the 10 animal classes.
+7. Check whether the existing architecture can be reused without modifying its learned weights.
+8. Prepare the existing model for fine-tuning while preserving compatible pretrained weights.
+9. Verify that the original model can be loaded and produces valid predictions before retraining.
 
 ### Deliverables:
 - Existing model analysis report.
 - Architecture compatibility report.
+- Preprocessing and class mapping verification.
 - Updated model architecture if required.
-- Prepared model for retraining.
+- Prepared model with its original learned weights preserved.
 
-----------------------------------------------------------------------------------------------
+---
 
-## Naira Training Pipeline & Class Imbalance Handling
+## Naira — Training Pipeline & Class Imbalance Handling
 
-**Main Responsibility:** Prepare the training pipeline and configure techniques to handle class imbalance.
+**Main Responsibility:** Prepare the training pipeline for fine-tuning the existing CNN model and configure experiments to evaluate the effect of class imbalance handling.
 
 ### Tasks:
 1. Review and update the existing training code.
 2. Load the prepared training and validation datasets.
-3. Configure:
+3. Configure the training parameters:
    - Batch Size
-   - Number of Epochs
+   - Maximum Number of Epochs
    - Learning Rate
    - Optimizer
    - Loss Function
-4. Implement training callbacks:
+4. Configure a suitable low learning rate for fine-tuning the existing model.
+5. Implement training callbacks:
    - EarlyStopping
    - ModelCheckpoint
    - ReduceLROnPlateau
-5. Calculate class weights based on the training dataset.
-6. Prepare configurations for comparing:
-   - Normal training.
-   - Training with class weights.
-7. Ensure that class weights are calculated only from training labels.
+6. Configure EarlyStopping with `restore_best_weights=True`.
+7. Calculate class weights based only on the training labels.
+8. Prepare two independent training configurations:
+   - Experiment A: Normal Fine-tuning without Class Weights.
+   - Experiment B: Fine-tuning with Class Weights.
+9. Ensure that both experiments start from the same original pretrained model weights.
+10. Ensure that both experiments use identical training conditions except for the class weights.
+11. Save the training configurations and class weights for reproducibility.
 
 ### Deliverables:
 - Updated training pipeline.
 - Training configuration.
 - Class weights implementation.
-- Training experiment configurations.
+- Two independent experiment configurations.
+- Training callbacks implementation.
 
-----------------------------------------------------------------------------------------------
+---
 
 ## Shahd — Model Retraining & Training Monitoring
 
-**Main Responsibility:** Execute the retraining process using the prepared dataset.
+**Main Responsibility:** Execute the fine-tuning experiments using the prepared balanced dataset and monitor the model's performance throughout training.
 
 ### Tasks:
-1. Receive the prepared model from Student 1.
-2. Receive the prepared training pipeline from Student 2.
+1. Receive the prepared original model from Student 1.
+2. Receive the updated training pipeline from Student 2.
 3. Load the training and validation datasets.
-4. Execute model retraining.
-5. Monitor training and validation accuracy.
-6. Monitor training and validation loss.
-7. Detect overfitting and underfitting.
-8. Save the training history.
-9. Save the best model checkpoint.
+4. Execute Experiment A: Normal Fine-tuning.
+5. Execute Experiment B: Class-Weighted Fine-tuning.
+6. Ensure that each experiment starts from the same original model weights.
+7. Monitor training and validation accuracy.
+8. Monitor training and validation loss.
+9. Monitor learning rate changes during training.
+10. Detect overfitting and underfitting.
+11. Save the training history for each experiment separately.
+12. Save the best model checkpoint for each experiment separately.
+13. Record the training configurations and observations for both experiments.
 
 ### Deliverables:
-- Retrained CNN model.
-- Training history.
-- Accuracy and loss graphs.
+- Normal fine-tuned CNN model.
+- Class-weighted fine-tuned CNN model.
+- Separate training histories.
+- Accuracy and loss graphs for both experiments.
+- Best model checkpoints.
 - Training observations and report.
 
-----------------------------------------------------------------------------------------------
+---
 
 ## Yasmeen — Model Evaluation & Performance Comparison
 
-**Main Responsibility:** Evaluate the retrained model and compare its performance with the original model.
+**Main Responsibility:** Evaluate the original and retrained models using the independent test dataset and determine which model achieves the best overall performance.
 
 ### Tasks:
-1. Load the best retrained model.
-2. Evaluate the model using the independent test dataset.
-3. Calculate:
+1. Load the original model and both retrained models.
+2. Evaluate all models using the same independent test dataset.
+3. Calculate the following evaluation metrics:
    - Accuracy
    - Precision
    - Recall
    - F1-Score
-4. Generate a confusion matrix.
-5. Analyze performance for each animal class.
-6. Compare the old model and new model.
-7. Identify whether the minority classes improved.
-8. Compare the results of normal training and class-weighted training if both experiments were completed.
+   - Macro F1-Score
+   - Balanced Accuracy
+4. Generate a confusion matrix for each model.
+5. Generate classification reports for each model.
+6. Analyze the performance of each animal class separately.
+7. Compare the original model (74% baseline) with both retrained models.
+8. Identify whether the minority classes have improved.
+9. Compare Normal Fine-tuning and Class-Weighted Fine-tuning.
+10. Determine the best-performing model based on validation performance and independent test results.
+11. Document the strengths, weaknesses, and performance differences between the models.
 
 ### Deliverables:
 - Model evaluation report.
-- Confusion matrix.
-- Classification report.
-- Old vs. new model comparison.
-- Final performance analysis.
+- Confusion matrices.
+- Classification reports.
+- Original vs. retrained models comparison.
+- Per-class performance analysis.
+- Final model selection and performance report.
 
-----------------------------------------------------------------------------------------------
+---
 
 ## Ahmed Enayet — Model Testing, Saving & Version Management
 
-**Main Responsibility:** Test the final model and prepare it for GUI integration.
+**Main Responsibility:** Test the selected final model, verify its predictions, and prepare the final model package for GUI integration.
 
 ### Tasks:
-1. Test the final selected model using individual animal images.
-2. Verify that the model predicts the correct animal class.
-3. Display prediction probabilities.
-4. Verify the class names and label mapping.
-5. Save the final model in `.keras` format.
-6. Preserve the original model as a separate version.
-7. Organize the model files and configuration.
-8. Prepare the final model package for the GUI/Integration Team.
+1. Receive the selected best model from the Evaluation Team.
+2. Test the final model using individual animal images.
+3. Verify that the model predicts the correct animal class.
+4. Display prediction probabilities for individual images.
+5. Verify the class names and label mapping.
+6. Verify that the preprocessing steps during inference match the training preprocessing.
+7. Test the model using different images from the 10 animal classes.
+8. Save the final model in `.keras` format.
+9. Reload the saved model and verify that it produces consistent predictions.
+10. Preserve the original model as a separate version without overwriting it.
+11. Organize the model files, class mapping, and configuration.
+12. Prepare the final model package for the GUI/Integration Team.
 
 ### Deliverables:
 - Final `.keras` model.
@@ -123,6 +146,22 @@ Sagda — Existing Model Analysis & Architecture Preparation
 - Class mapping file.
 - Model configuration.
 - Model version documentation.
-- Final package for GUI integration.
+- Final model package for GUI integration.
 
-[TensorFlow Image Classification Guide](https://www.tensorflow.org/tutorials/images/classification) · [Keras Model Training APIs](https://keras.io/api/models/model_training_apis/) · [KerasTuner Guide](https://keras.io/keras_tuner/getting_started/)
+---
+
+## General Team Requirements
+
+1. All retraining experiments must start from the same original pretrained model weights.
+2. The original model must remain unchanged and preserved as a baseline.
+3. The training and validation datasets must be consistent across all experiments.
+4. Class weights must be calculated using training labels only.
+5. The test dataset must remain independent and must not be used for training, hyperparameter tuning, or model selection.
+6. All experiments, configurations, checkpoints, and evaluation results must be documented.
+7. The final selected model must be saved separately from the original model.
+8. The final model must be compatible with the GUI/Integration Team requirements.
+
+**Reference Resources:**
+- TensorFlow Image Classification Guide: https://www.tensorflow.org/tutorials/images/classification
+- Keras Model Training APIs: https://keras.io/api/models/model_training_apis/
+- KerasTuner Guide: https://keras.io/keras_tuner/getting_started/
